@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101828">
+<title>RTR BAZAR — সবকিছু এক বাজারে</title>
+<style>
+:root{--ink:#101828;--muted:#667085;--line:#eaecf0;--bg:#f7f8fc;--brand:#6d3df5;--brand2:#ff6b4a;--green:#12b76a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(120deg,#101828,#29205b 65%,#6d3df5);color:white;padding:18px max(16px,calc((100% - 1180px)/2)) 24px}
+.top{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}.brand{font-size:25px;font-weight:900;letter-spacing:.5px}.brand span{color:#ffb454}.tag{font-size:12px;color:#d8d2ff}
+.search{display:flex;background:white;border-radius:14px;padding:5px;max-width:620px;flex:1;min-width:230px}.search input{border:0;outline:0;padding:10px 12px;flex:1;min-width:0;font-size:15px}.search button{border:0;border-radius:10px;background:var(--brand);color:white;padding:0 18px;font-weight:700}
+.actions{display:flex;gap:8px}.pill{border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:12px;padding:10px 12px;font-weight:700}
+.hero{max-width:1180px;margin:20px auto 0;padding:0 16px}.banner{border-radius:22px;padding:24px;background:linear-gradient(110deg,#25145f,#7046f6 62%,#ff815e);color:white;display:flex;justify-content:space-between;align-items:center;overflow:hidden;min-height:170px}.banner h1{font-size:clamp(25px,5vw,42px);margin:0 0 8px}.banner p{margin:0;color:#eee8ff}.banner .orb{font-size:70px;filter:drop-shadow(0 12px 18px #28145b88)}
+.wrap{max-width:1180px;margin:22px auto;padding:0 16px}.section-head{display:flex;align-items:end;justify-content:space-between;margin:22px 0 12px}.section-head h2{font-size:21px;margin:0}.muted{color:var(--muted);font-size:13px}
+.categories{display:flex;gap:10px;overflow:auto;padding:3px 0 10px}.cat{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:30px;padding:10px 15px;font-weight:700;color:#344054}.cat.active{background:var(--ink);color:white;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.product{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 4px 16px #10182808}.photo{height:150px;display:grid;place-items:center;font-size:58px;background:linear-gradient(135deg,#f1edff,#fff1e9)}.pbody{padding:12px}.pname{font-weight:750;min-height:42px}.price{font-size:18px;font-weight:900;margin:8px 0}.old{font-size:12px;color:#98a2b3;text-decoration:line-through;margin-left:5px}.meta{font-size:12px;color:var(--muted)}.add{width:100%;border:0;background:var(--brand);color:white;border-radius:10px;padding:10px;margin-top:10px;font-weight:800}
+footer{padding:25px 16px;text-align:center;color:var(--muted);font-size:12px}
+.drawer{position:fixed;inset:0;background:#10182888;display:none;justify-content:flex-end;z-index:5}.drawer.show{display:flex}.panel{width:min(420px,100%);background:white;height:100%;padding:20px;overflow:auto}.panelhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#f2f4f7;border-radius:9px;padding:8px 12px}.cartrow{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:13px 0;gap:10px}.checkout{width:100%;padding:13px;background:var(--green);color:white;border:0;border-radius:12px;font-weight:900;margin-top:14px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#101828;color:white;padding:11px 16px;border-radius:30px;display:none;z-index:8}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:125px}.actions{width:100%}.actions button{flex:1}.banner .orb{font-size:50px}}
+@media(min-width:1100px){.photo{height:175px}}
+</style></head>
+<body>
+<header><div class="top">
+<div><div class="brand">RTR <span>BAZAR</span></div><div class="tag">সবকিছু এক বাজারে · Shop smart, live better</div></div>
+<div class="search"><input id="search" placeholder="যা খুঁজছেন লিখুন…"><button onclick="render()">খুঁজুন</button></div>
+<div class="actions"><button class="pill" onclick="openCart()">🛒 কার্ট <b id="count">0</b></button><button class="pill" onclick="toast('অ্যাকাউন্ট সিস্টেম চালু করতে সার্ভার সংযোগ প্রয়োজন')">👤 অ্যাকাউন্ট</button></div>
+</div></header>
+<section class="hero"><div class="banner"><div><div style="font-weight:800;color:#ffd7c9;margin-bottom:8px">WELCOME TO RTR BAZAR</div><h1>এক জায়গায় সব কেনাকাটা</h1><p>ফ্যাশন থেকে ইলেকট্রনিক্স—আপনার পছন্দের সব পণ্য।</p></div><div class="orb">🛍️</div></div></section>
+<main class="wrap">
+<div class="section-head"><h2>ক্যাটাগরি বেছে নিন</h2><span class="muted">সব ধরনের পণ্য</span></div>
+<div class="categories" id="cats"></div>
+<div class="section-head"><h2 id="heading">জনপ্রিয় পণ্য</h2><span class="muted" id="total"></span></div>
+<div class="grid" id="products"></div>
+</main>
+<footer>© RTR BAZAR · Demo storefront · নিরাপদ অর্ডার ও পেমেন্ট চালু করতে ব্যাকএন্ড সেটআপ প্রয়োজন।</footer>
+<div class="drawer" id="drawer" onclick="if(event.target===this)closeCart()"><div class="panel"><div class="panelhead"><h2>আপনার শপিং কার্ট</h2><button class="close" onclick="closeCart()">বন্ধ</button></div><div id="cartitems"></div><div class="section-head"><b>মোট</b><b id="sum">৳০</b></div><button class="checkout" onclick="toast('লাইভ অর্ডার নিতে সার্ভার, ডেলিভারি ও পেমেন্ট সেটআপ করতে হবে')">অর্ডার সম্পন্ন করুন</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const items=[
+['স্মার্টফোন','📱','ইলেকট্রনিক্স',18990,21990],['ওয়্যারলেস হেডফোন','🎧','ইলেকট্রনিক্স',1490,1990],['স্মার্ট ওয়াচ','⌚','ইলেকট্রনিক্স',2290,2990],['ল্যাপটপ ব্যাগ','🎒','ব্যাগ ও জুতা',890,1190],
+['ক্যাজুয়াল টি-শার্ট','👕','ফ্যাশন',450,650],['স্পোর্টস জুতা','👟','ব্যাগ ও জুতা',1590,1990],['স্কিন কেয়ার সেট','🧴','বিউটি ও স্বাস্থ্য',790,990],['সানগ্লাস','🕶️','ফ্যাশন',550,750],
+['কিচেন ব্লেন্ডার','🥤','ঘর ও রান্নাঘর',2490,2990],['কফি মগ সেট','☕','ঘর ও রান্নাঘর',390,490],['বেবি টয়','🧸','শিশু ও খেলনা',650,850],['গেমিং কন্ট্রোলার','🎮','ইলেকট্রনিক্স',1890,2290],
+['বইয়ের কালেকশন','📚','বই ও স্টেশনারি',520,650],['ফিটনেস ডাম্বেল','🏋️','খেলাধুলা',990,1290],['হোম ডেকর ল্যাম্প','💡','ঘর ও রান্নাঘর',1190,1490],['ট্রাভেল বোতল','🧴','লাইফস্টাইল',320,450]
+].map((x,i)=>({id:i,name:x[0],emoji:x[1],cat:x[2],price:x[3],old:x[4]}));
+const categories=['সব পণ্য',...new Set(items.map(x=>x.cat))];let active='সব পণ্য',cart={};
+const money=n=>'৳'+n.toLocaleString('en-US');
+function renderCats(){document.getElementById('cats').innerHTML=categories.map(c=>`<button class="cat ${active===c?'active':''}" onclick="active=${JSON.stringify(c)};render()">${c}</button>`).join('')}
+function render(){renderCats();let q=document.getElementById('search').value.toLowerCase();let list=items.filter(p=>(active==='সব পণ্য'||p.cat===active)&&p.name.toLowerCase().includes(q));document.getElementById('heading').textContent=active==='সব পণ্য'?'জনপ্রিয় পণ্য':active;document.getElementById('total').textContent=list.length+'টি পণ্য';document.getElementById('products').innerHTML=list.map(p=>`<article class="product"><div class="photo">${p.emoji}</div><div class="pbody"><div class="pname">${p.name}</div><div class="meta">${p.cat} · ★ ৪.৮</div><div class="price">${money(p.price)} <span class="old">${money(p.old)}</span></div><button class="add" onclick="add(${p.id})">কার্টে যোগ করুন +</button></div></article>`).join('')||'<p>কোনো পণ্য পাওয়া যায়নি।</p>'}
+function add(id){cart[id]=(cart[id]||0)+1;update();toast('কার্টে যোগ হয়েছে')}
+function update(){let n=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('count').textContent=n;let total=0;document.getElementById('cartitems').innerHTML=Object.entries(cart).map(([id,qty])=>{let p=items[id];total+=p.price*qty;return `<div class="cartrow"><div><b>${p.emoji} ${p.name}</b><div class="muted">${money(p.price)} × ${qty}</div></div><div><button class="close" onclick="change(${id},-1)">−</button> ${qty} <button class="close" onclick="change(${id},1)">+</button></div></div>`}).join('')||'<p class="muted">আপনার কার্ট খালি।</p>';document.getElementById('sum').textContent=money(total)}
+function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];update()}
+function openCart(){update();document.getElementById('drawer').classList.add('show')}function closeCart(){document.getElementById('drawer').classList.remove('show')}
+let tt;function toast(s){let e=document.getElementById('toast');e.textContent=s;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',2600)}
+document.getElementById('search').addEventListener('input',render);render();update();
+</script></body></html>
